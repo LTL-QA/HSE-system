@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Safety Reporting System</title>
+  <link rel="stylesheet" href="styles.css">
+  <meta name="theme-color" content="#FF1F53">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+</head>
+<body>
+  <main class="app-shell">
+    <div class="topbar">
+      <div class="brand"><img class="brand-logo" src="lankatiles-logo.png" alt="LANKATILES logo"><span class="brand-title">Safety Reporting System</span></div>
+    </div>
+
+    <section class="hero">
+      <h1>Report. Act. Prevent.</h1>
+      <p>Record Near Misses, Unsafe Acts and Unsafe Conditions, or review safety performance through the dashboard.</p>
+    </section>
+
+    <section class="home-actions">
+      <a class="action-card" href="report.html">
+        <div class="card-icon">⚠️</div>
+        <h2>Report Incident or Condition</h2>
+        <p>Submit a Near Miss, Unsafe Act or Unsafe Condition for follow-up and corrective action.</p>
+      </a>
+
+      <a class="action-card" href="dashboard.html">
+        <div class="card-icon">📊</div>
+        <h2>View Dashboard</h2>
+        <p>Review reported cases, risk levels, trends, open actions and completion status.</p>
+      </a>
+    </section>
+
+    <section id="installAppPanel" class="install-panel" hidden>
+      <div class="install-app-icon"><img src="icon-192.png" alt=""></div>
+      <div class="install-app-copy">
+        <strong>Install Safety App</strong>
+        <span id="installAppNote">Install this app on your device for quick access.</span>
+      </div>
+      <button id="installAppButton" class="btn btn-primary install-app-button" type="button">Install App</button>
+    </section>
+  </main>
+<script src="pwa.js"></script>
+</body>
+</html>
