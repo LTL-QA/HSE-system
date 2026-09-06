@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#FF1F53"><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="site.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>Near Miss Report</title><link rel="stylesheet" href="styles.css"></head><body>
+<main class="app-shell"><div class="topbar"><a class="back-link" href="report.html">← Report Type</a><div class="brand"><img class="brand-logo" src="lankatiles-logo.png" alt="LANKATILES logo"><span class="brand-title">Near Miss Report</span></div></div>
+<div id="successBox" class="success-box hidden">Report saved successfully. Reference: <strong id="referenceNo"></strong></div>
+<div id="backendNotice" class="notice hidden">Backend setup is still required before reports can be saved. Complete the Google Apps Script setup and add its Web App URL to <strong>config.js</strong>.</div>
+<div id="submitStatus" class="notice hidden" role="status"></div>
+<div class="page-heading"><h1>Near Miss Report</h1><p>Record what happened, what could have happened, and the immediate containment taken.</p></div>
+<form class="form-layout" data-safety-form>
+<input type="hidden" name="riskLevel">
+<section class="form-section"><h2><span class="section-number">1</span>General Information</h2><div class="form-grid">
+<div class="field"><label>Date & Time</label><input data-auto-timestamp readonly></div>
+<div class="field"><label class="required">Department / Area</label><select name="department" required><option value="">Select area</option><option>Production Line 1</option><option>Sorting & Packing</option><option>Raw Material Store</option><option>Maintenance</option><option>QC Lab</option><option>Utilities</option></select></div>
+<div class="field"><label class="required">Shift</label><select name="shift" required><option value="">Select shift</option><option>Morning (A)</option><option>Evening (B)</option><option>Night (C)</option></select></div>
+<div class="field"><label class="required">Reported By</label><input name="reportedBy" required placeholder="Employee name / ID"></div>
+<div class="field full"><label>Specific Location / Equipment</label><input name="location" placeholder="e.g. Kiln 01 exit / GL01 / Polishing line"></div>
+</div></section>
+<section class="form-section"><h2><span class="section-number">2</span>Classification</h2><div class="form-grid">
+<div class="field"><label class="required">Hazard Category</label><select id="hazardCategory" name="hazardCategory" required><option value="">Select category</option><option>Mechanical / Machinery</option><option>Chemical / Spillage</option><option>Electrical</option><option>Ergonomic</option><option>Housekeeping / Slip & Trip</option><option>PPE</option><option>Material Handling</option><option>Fire / Heat</option><option>Working at Height</option><option>Vehicle / Forklift</option><option>Other</option></select></div>
+<div class="field"><label class="required">Specific Cause / Factor</label><select id="specificCause" name="specificCause" required></select></div>
+</div></section>
+<section class="form-section"><h2><span class="section-number">3</span>Near Miss Details</h2><div class="field"><label class="required">Description</label><textarea name="description" required placeholder="Describe what happened, what could have happened, and any immediate containment taken."></textarea></div></section>
+<section class="form-section"><h2><span class="section-number">4</span>Potential Risk Assessment</h2><div class="form-grid">
+<fieldset class="field full"><legend class="required">Potential Severity</legend><div class="radio-group">
+<label class="radio-card"><input type="radio" name="severity" value="Low" required><span><strong>Low</strong><small>Minor injury / First Aid</small></span></label>
+<label class="radio-card"><input type="radio" name="severity" value="Moderate"><span><strong>Moderate</strong><small>Medical treatment / Lost-time injury</small></span></label>
+<label class="radio-card"><input type="radio" name="severity" value="High"><span><strong>High</strong><small>Serious injury / disability / fatality</small></span></label>
+</div></fieldset>
+<fieldset class="field full"><legend class="required">Likelihood of Recurrence</legend><div class="radio-group">
+<label class="radio-card"><input type="radio" name="likelihood" value="Low" required><span><strong>Low</strong><small>Rare</small></span></label>
+<label class="radio-card"><input type="radio" name="likelihood" value="Medium"><span><strong>Medium</strong><small>Possible</small></span></label>
+<label class="radio-card"><input type="radio" name="likelihood" value="High"><span><strong>High</strong><small>Likely / Frequent</small></span></label>
+</div></fieldset><div class="field full"><div class="risk-preview"><span>Calculated Potential Risk Level</span><span id="riskBadge" class="risk-badge">Not assessed</span></div></div>
+</div></section>
+<section class="form-section"><h2><span class="section-number">5</span>Immediate Action / Control</h2><div class="form-grid">
+<div class="field"><label class="required">Immediate Action Status</label><select name="immediateActionStatus" required><option value="">Select status</option><option>Resolved On-Site</option><option>Work Stopped</option><option>Area Barricaded</option><option>Equipment Isolated</option><option>Supervisor Informed</option><option>Maintenance Informed</option><option>Temporary Corrective Action Taken</option><option>No Immediate Action Required</option><option>Other</option></select></div>
+<div class="field"><label>Immediate Action Description</label><textarea name="immediateActionDescription" placeholder="Describe the immediate action or containment"></textarea></div>
+</div></section>
+<section class="form-section"><h2><span class="section-number">6</span>Further Corrective Action</h2><div class="form-grid">
+<fieldset class="field full"><legend class="required">Further Corrective Action Required?</legend><div class="radio-group">
+<label class="radio-card"><input type="radio" name="furtherAction" value="Yes" required><span><strong>Yes</strong></span></label><label class="radio-card"><input type="radio" name="furtherAction" value="No"><span><strong>No</strong></span></label>
+</div></fieldset>
+<div id="furtherActionFields" class="field full hidden"><div class="form-grid">
+<div class="field"><label>Corrective Action Type</label><select name="correctiveActionType" data-required-when-visible="true"><option value="">Select action type</option><option>Training / Awareness</option><option>Toolbox Talk</option><option>SOP / Work Instruction Review</option><option>Engineering Control</option><option>Repair / Maintenance</option><option>PPE Improvement</option><option>Housekeeping</option><option>Safety Signage</option><option>Other</option></select></div>
+<div class="field"><label>Assign To</label><select name="assignTo" data-required-when-visible="true"><option value="">Select department</option><option>Maintenance</option><option>Production</option><option>SHE / EHS</option><option>Engineering</option><option>QA</option><option>Stores</option><option>Administration</option><option>Other</option></select></div>
+<div class="field"><label>Responsible Person</label><input name="responsiblePerson" data-required-when-visible="true" placeholder="Name / ID"></div>
+<div class="field"><label>Target Completion Date</label><input type="date" name="targetCompletionDate" data-required-when-visible="true"></div>
+</div></div></div></section>
+<section class="form-section"><h2><span class="section-number">7</span>Evidence</h2><div class="field"><label>Photo / Attachment</label><input type="file" name="attachments" accept="image/*" multiple><div class="notice">Up to 3 images. Images are compressed on the phone before being uploaded to Google Drive.</div></div></section>
+<div class="form-actions"><a class="btn btn-secondary" href="report.html">Cancel</a><button class="btn btn-primary" type="submit">Submit Near Miss Report</button></div></form></main>
+<script src="config.js"></script><script src="app.js"></script><script src="pwa.js"></script><script>SafetyApp.init('near-miss'); SafetyApp.setupForm('Near Miss');</script></body></html>
