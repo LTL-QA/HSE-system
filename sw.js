@@ -1,7 +1,8 @@
-const CACHE_NAME = 'lankatiles-safety-v2';
+const CACHE_NAME = 'lankatiles-safety-v3-ncr-home';
 const APP_SHELL = [
   './',
   './index.html',
+  './safety.html',
   './report.html',
   './near-miss.html',
   './unsafe-act.html',
@@ -31,7 +32,7 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key))))
+      .then(keys => Promise.all(keys.filter(key => key.startsWith('lankatiles-safety-') && key !== CACHE_NAME).map(key => caches.delete(key))))
       .then(() => self.clients.claim())
   );
 });
